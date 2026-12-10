@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a56">
+  <title>CADD Academy | Student Admissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="video-backdrop" id="videoBackdrop" aria-hidden="true">
+    <video id="dashboardBackgroundVideo" autoplay muted loop playsinline preload="none" tabindex="-1"></video>
+    <div class="video-backdrop-overlay"></div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CADD Academy home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 23.5 16 6l9 17.5M10.1 17.5h11.8M4.5 26h23" /></svg>
+        </span>
+        <span class="brand-copy"><strong>CADD<span>ACADEMY</span></strong><small>LEARN. DESIGN. BUILD.</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-section="overview" data-video-group="homeDashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-link" href="#students" data-section="students" data-video-group="studentManagement">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="4"/><path d="M17 11a4 4 0 0 0 0-8m4 17v-1.5a4 4 0 0 0-3-3.87"/></svg>
+          <span>Students</span>
+          <span class="nav-count" id="navStudentCount">0</span>
+        </a>
+        <a class="nav-link" href="#admission" data-section="admission" data-video-group="studentAdmission">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>New admission</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.7 1.2c-.8 1.1-2.3 1.3-2.3 3M12 17.2h.01"/></svg></span>
+          <strong>Demo data stays local</strong>
+          <p>Saved in this browser only. SAP is not connected in demo mode.</p>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot demo-status-dot"></span> Browser demo active <span class="version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="currentPageLabel">Overview</strong></div>
+        <div class="topbar-right">
+          <div class="backend-status demo-mode" id="backendStatus" role="status" aria-live="polite">
+            <span class="status-indicator"></span><span id="backendStatusText">DEMO MODE</span>
+          </div>
+          <span class="topbar-divider"></span>
+          <div class="user-profile">
+            <div class="avatar">CA</div>
+            <div class="user-copy"><strong>Academy Admin</strong><small>Administrator</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading" id="overview">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ACADEMIC ADMINISTRATION</div>
+            <h1>CADD CAE COMPUTER ADMISSION</h1>
+            <p class="page-subtitle">Student Admission Management System</p>
+          </div>
+          <button class="button button-primary" id="newAdmissionButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New admission
+          </button>
+        </section>
+
+        <aside class="demo-notice" role="note">
+          <span class="demo-notice-label">DEMO MODE</span>
+          <span>Records are saved in this browser only using localStorage. They are not sent to SAP.</span>
+        </aside>
+
+        <section class="stats-grid" aria-label="Admission summary">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">Total students</span><span class="stat-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="4"/><path d="M17 11a4 4 0 0 0 0-8m4 17v-1.5a4 4 0 0 0-3-3.87"/></svg></span></div>
+            <div class="stat-value" id="totalStudents">—</div><div class="stat-note">Registered in the system</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">Total course fees</span><span class="stat-icon icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg></span></div>
+            <div class="stat-value" id="totalFees">—</div><div class="stat-note">Across all admissions</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">Total collected</span><span class="stat-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7 10 17l-5-5"/><circle cx="12" cy="12" r="9"/></svg></span></div>
+            <div class="stat-value" id="totalPaid">—</div><div class="stat-note">Payments received</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">Pending balance</span><span class="stat-icon icon-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+            <div class="stat-value" id="totalBalance">—</div><div class="stat-note">Awaiting collection</div>
+          </article>
+        </section>
+
+        <section class="content-panel students-panel" id="students">
+          <div class="panel-heading">
+            <div><h2>Student directory</h2><p>Search and manage your admission records.</p></div>
+            <button class="button button-outline" id="refreshButton" type="button" title="Refresh student records">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+              Refresh
+            </button>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-box" for="studentSearch">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="studentSearch" type="search" placeholder="Search by student ID or name..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <span class="result-count" id="resultCount">0 students</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>STUDENT</th><th>COURSE</th><th>EDUCATION</th><th>PHONE</th><th>PARENT PHONE</th><th>DURATION</th><th>CLASS TIMING</th><th>FEES</th><th>PAID</th><th>BALANCE</th><th><span class="sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="4"/><path d="M17 8h4m-2-2v4"/></svg></div>
+              <strong id="emptyTitle">No student records yet</strong>
+              <p id="emptyMessage">Connect to SAP or add a new admission to get started.</p>
+              <button class="button button-primary button-small" id="emptyAddButton" type="button">Add first student</button>
+            </div>
+          </div>
+          <div class="table-footer"><span id="tableFooterText">Showing 0 students</span><span class="data-source"><span class="data-source-dot demo-storage-dot"></span> Browser storage · Not SAP</span></div>
+        </section>
+
+        <section class="content-panel form-panel" id="admission">
+          <div class="panel-heading form-panel-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> STUDENT ENROLMENT</div><h2 id="formTitle">Register a student</h2><p>Enter student details to create a new admission record.</p></div>
+            <span class="required-note"><span>*</span> Required fields</span>
+          </div>
+          <div class="form-notice" id="formNotice" role="status" aria-live="polite" hidden></div>
+          <form id="admissionForm" novalidate>
+            <div class="form-section-label"><span class="section-number">01</span><div><strong>Student information</strong><small>Personal and contact details</small></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Student ID <i>*</i></span><input id="studentId" name="studentId" type="text" placeholder="e.g. CAD-2026-001" required maxlength="20"><small>Unique identifier for this student.</small></label>
+              <label class="field"><span>Student name <i>*</i></span><input id="studentName" name="studentName" type="text" placeholder="Enter full name" required maxlength="80"></label>
+              <label class="field"><span>Education <i>*</i></span><input id="education" name="education" type="text" placeholder="e.g. B.E. Mechanical" required maxlength="60"></label>
+              <label class="field"><span>Phone number <i>*</i></span><input id="phoneNumber" name="phoneNumber" type="tel" inputmode="tel" placeholder="10-digit mobile number" required maxlength="20"></label>
+              <label class="field"><span>Parent phone number <i>*</i></span><input id="parentPhoneNumber" name="parentPhoneNumber" type="tel" inputmode="tel" placeholder="10-digit mobile number" required maxlength="20"></label>
+            </div>
+            <div class="form-section-label section-spaced"><span class="section-number">02</span><div><strong>Course &amp; payment</strong><small>Programme and fee details</small></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Course <i>*</i></span><select id="course" name="course" required>
+                <option value="">Select a course</option><option>SAP ABAP</option><option>SAP BTP</option><option>Python</option><option>Java</option><option>Web Development</option><option>Data Analytics</option><option>Other</option>
+              </select></label>
+              <label class="field" id="customCourseField" hidden><span>Custom course name <i>*</i></span><input id="customCourse" name="customCourse" type="text" placeholder="Enter course name" maxlength="80"></label>
+              <label class="field"><span>Duration <i>*</i></span><input id="duration" name="duration" type="text" placeholder="e.g. 3 months" required maxlength="30"></label>
+              <label class="field"><span>Class timing <i>*</i></span><input id="classTiming" name="classTiming" type="text" placeholder="e.g. 10:00 AM – 12:00 PM" required maxlength="40"></label>
+              <label class="field"><span>Course fees <i>*</i></span><div class="input-prefix"><span>₹</span><input id="courseFees" name="courseFees" type="number" min="0" step="0.01" placeholder="0.00" required></div></label>
+              <label class="field"><span>Paid amount <i>*</i></span><div class="input-prefix"><span>₹</span><input id="paidAmount" name="paidAmount" type="number" min="0" step="0.01" value="0" required></div></label>
+              <label class="field"><span>Balance amount</span><div class="input-prefix balance-input"><span>₹</span><input id="balanceAmount" name="balanceAmount" type="number" readonly value="0" tabindex="-1"></div><small>Automatically calculated: fees minus paid.</small></label>
+            </div>
+            <div class="form-actions"><button class="button button-quiet" id="cancelEditButton" type="button" hidden>Cancel edit</button><button class="button button-primary" id="submitButton" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Save admission</span></button></div>
+          </form>
+        </section>
+        <footer class="page-footer"><span>© <span id="currentYear"></span> CADD Academy</span><span>Student Admission Management</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="deleteModal" hidden>
+    <section class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></div>
+      <h2 id="deleteModalTitle">Delete student record?</h2>
+      <p>This will permanently remove <strong id="deleteStudentName">this student</strong> from this browser's demo records. This action cannot be undone.</p>
+      <div class="modal-actions"><button class="button button-outline" id="cancelDeleteButton" type="button">Cancel</button><button class="button button-danger" id="confirmDeleteButton" type="button">Delete record</button></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
